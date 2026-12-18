@@ -1,5 +1,7 @@
 # Spain's Configurador FNMT for Nix
 
+[![Nix-build](https://github.com/gvolpe/spain-fnmt/actions/workflows/ci.yml/badge.svg)](https://github.com/gvolpe/spain-fnmt/actions/workflows/ci.yml)
+
 Nixifies the `configuradorfnmt-5.1.3_amd64.deb` file from the [FNMT configuration page](https://www.sede.fnmt.gob.es/certificados/persona-fisica/obtener-certificado-software/configuracion-previa). The DEB is fetched automatically using `fetchurl`, with its version and SHA-256 pinned in `package.nix`.
 
 It uses `buildFHSEnv` (Bubblewrap) because the signed Java application searches standard Linux paths for NSS certificate libraries. It preserves the bundled Temurin Java 21 runtime and supplies the NixOS libraries needed by Java, the GUI, NSS and PC/SC. It does not execute Debian maintainer scripts.
@@ -12,6 +14,14 @@ On Firefox, go to [Settings -> Privacy and Security](about:preferences#connectio
 
 ## Install
 
+Add this to your flake's inputs:
+
+```nix
+{
+  inputs.url.spain-fnmt = "github:gvolpe/spain-fnmt";
+}
+```
+
 In Home Manager, install the default package so the desktop entry is discoverable, and register the scheme handler.
 
 ```nix
@@ -21,7 +31,7 @@ In Home Manager, install the default package so the desktop entry is discoverabl
 }
 ```
 
-And you're all set! Everytime a certificate is required to be authorized on the browser, the `fnmt` program will handle it.
+And you're all set! Whenever a certificate is required to be authorized on the browser, the `fnmt` program will handle it.
 
 ### Run
 

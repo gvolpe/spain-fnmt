@@ -1,0 +1,24 @@
+name: Build
+
+on:
+  pull_request:
+    paths-ignore:
+      - 'README.md'
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'README.md'
+
+jobs:
+  build:
+    runs-on: 'ubuntu-latest'
+
+    steps:
+      - uses: actions/checkout@v2.3.2
+
+      - name: "Install Nix ❄️"
+        uses: DeterminateSystems/determinate-nix-action@v3.21.9
+
+      - name: "Build Configurador FNMT ❄️"
+        run: nix build -L
